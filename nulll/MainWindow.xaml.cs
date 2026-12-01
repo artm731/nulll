@@ -2,7 +2,6 @@
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using static System.Formats.Asn1.AsnWriter;
 
 namespace GeometricFigures
 {
@@ -15,10 +14,6 @@ namespace GeometricFigures
         public MainWindow()
         {
             InitializeComponent();
-            CreateRandomTriangle();
-            CreateRandomRectangle();
-            DrawTriangle(triangle);
-            DrawRectangle(rectangle);
         }
 
         private void CreateRandomTriangle()
@@ -73,20 +68,45 @@ namespace GeometricFigures
             DrawLine(bottomLeft, topLeft);
         }
 
-        public void ClearScene()
+        private void RedrawAll()
         {
+            Scene.Children.Clear();
+            if (triangle != null) DrawTriangle(triangle);
+            if (rectangle != null) DrawRectangle(rectangle);
+        }
+
+        private void BtnCreateTriangle_Click(object sender, RoutedEventArgs e)
+        {
+            CreateRandomTriangle();
+            RedrawAll();
+        }
+
+        private void BtnCreateRectangle_Click(object sender, RoutedEventArgs e)
+        {
+            CreateRandomRectangle();
+            RedrawAll();
+        }
+
+        private void BtnClear_Click(object sender, RoutedEventArgs e)
+        {
+            triangle = null;
+            rectangle = null;
             Scene.Children.Clear();
         }
 
         private void MoveAllFigures(int dx, int dy)
         {
-            triangle.AddX(dx);
-            triangle.AddY(dy);
-            rectangle.AddX(dx);
-            rectangle.AddY(dy);
-            ClearScene();
-            DrawTriangle(triangle);
-            DrawRectangle(rectangle);
+            if (triangle != null)
+            {
+                triangle.AddX(dx);
+                triangle.AddY(dy);
+            }
+            if (rectangle != null)
+            {
+                rectangle.AddX(dx);
+                rectangle.AddY(dy);
+            }
+            RedrawAll();
         }
 
         private void BtnMoveLeft_Click(object sender, RoutedEventArgs e)
